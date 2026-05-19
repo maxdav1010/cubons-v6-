@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cubons V6</title>
+</head>
+<body>
+<header><h1>Cubons V6</h1><p>cubage en direct puis export en quittant la parcelle</p></header>
+<nav>
+  <button data-tab="sessions" class="active">Sessions</button>
+  <button data-tab="parametrages">Paramétrages</button>
+  <button data-tab="saisie">Saisie</button>
+  <button data-tab="synthese">Synthèse</button>
+  <button data-tab="modeEmploi">Mode d'emploi</button>
+</nav>
+<main>
+<section id="sessions" class="tab active">
+  <div class="card">
+    <h2>Sessions sauvegardées</h2>
+    <p class="muted">Chaque chantier est sauvegardé automatiquement. Vous pouvez commencer une autre propriété puis revenir ici pour reprendre une saisie.</p>
+    <button id="newSession" class="primary">+ Nouvelle session</button>
+    <div id="sessionsList"></div>
+  </div>
+</section>
+
+<section id="parametrages" class="tab">
+  <div class="card">
+    <h2>Paramétrages du chantier</h2>
+    <label>Chantier / parcelle</label>
+    <input id="chantier" placeholder="ex : Forêt + parcelle" />
+    <label>Martelage / estimation</label>
+    <input id="martelage" placeholder="ex : Martelage / estimation" />
+    <label>Observations / points importants</label>
+    <textarea id="observations" placeholder="Observations importantes"></textarea>
+    <label>Entrée libre</label>
+    <textarea id="libre" placeholder="Champ libre"></textarea>
+    <p class="muted">Ces informations seront reprises dans la feuille Excel “Paramétrages”.</p>
+  </div>
+</section>
+
+<section id="saisie" class="tab">
+  <div class="card" id="parcelleCard">
+    <h2>Parcelle forestière</h2>
+    <div id="parcelles" class="grid buttons"></div>
+    <div class="picker">
+      <label>Ajouter une parcelle</label>
+      <input id="newParcelleName" placeholder="ex : PF 24a" />
+      <button id="addParcelle" class="secondary">Ajouter la parcelle</button>
+    </div>
+  </div>
+  <div class="card" id="essenceCard">
+    <h2>Essence</h2>
+    <div id="essences" class="grid essence-grid buttons"></div>
+    <div id="essencePicker" class="picker hidden">
+      <label>Ajouter une essence à l’écran principal</label>
+      <select id="essenceSelect"></select>
+      <button id="confirmEssence" class="secondary">Ajouter cette essence</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>État / qualité optionnelle</h2>
+    <div id="qualites" class="grid buttons"></div>
+  </div>
+  <div class="card">
+    <h2>Diamètre à 1,30 m <span id="diametreValue">—</span> cm</h2>
+    <div id="diametres" class="grid diameter-grid small buttons"></div>
+  </div>
+  <div class="card">
+    <h2>Hauteur bois d’œuvre <span id="hauteurValue">—</span> m</h2>
+    <div id="hauteurs" class="grid small buttons"></div>
+  </div>
+  <div class="card" id="cheneSupCard">
+    <h2>Chêne supérieur</h2>
+    <div id="supOptions">
+      <h3>Hauteur qualité supérieure <span id="supHauteurValue">—</span> m</h3>
+      <div id="supHauteurs" class="grid small buttons"></div>
+    </div>
+  </div>
+  <div class="card result">
+    <h2>Prévisualisation</h2>
+    <div id="preview">Sélectionnez une essence, un diamètre et une hauteur.</div>
+    <button id="addTree" class="primary">Ajouter l’arbre</button><button id="cancelEdit" class="secondary hidden">Annuler la modification</button>
+  </div>
+  <div class="card">
+    <h2>Derniers arbres modifiables</h2>
+    <div id="lastTrees"></div>
+  </div>
+</section>
+<section id="synthese" class="tab">
+  <div class="card"><h2>Synthèse par essence</h2><div id="summary"></div></div>
+  <div class="card"><h2>Feuilles Excel prévues</h2><p class="muted">Chaque groupe parcelle/essence/qualité est affecté à une feuille “Saisie ligne…”. La feuille “Chauffage” et les autres feuilles ne sont pas modifiées.</p><div id="exportPlan"></div></div>
+  <div class="card actions">
+    <button id="exportModele" class="primary">Exporter vers le modèle Excel</button>
+    <button id="exportCsv">Exporter CSV de contrôle</button>
+    <button id="printPdf">Exporter PDF</button>
+    <button id="clearAll" class="danger">⚠️ Réinitialisation de la session</button>
+  </div>
+</section>
+
+<section id="modeEmploi" class="tab">
+  <div class="card">
+    <h2>Mode d'emploi</h2>
+    <p><strong>Cubons</strong> permet de saisir rapidement les arbres sur le terrain, de sauvegarder plusieurs sessions, puis d’exporter les quantités dans le modèle Excel de cubage.</p>
+  </div>
+  <div class="card">
+    <h2>1. Créer ou reprendre une session</h2>
+    <p>Utilisez l’onglet <strong>Sessions</strong> pour créer une nouvelle saisie ou reprendre une saisie commencée sur une autre propriété.</p>
+    <p>Les données sont sauvegardées automatiquement à chaque arbre validé.</p>
+  </div>
+  <div class="card">
+    <h2>2. Renseigner les paramétrages</h2>
+    <p>Dans l’onglet <strong>Paramétrages</strong>, renseignez le chantier, le type de travail, les observations et le champ libre. Ces éléments seront repris dans la feuille Excel “Paramétrages”.</p>
+  </div>
+  <div class="card">
+    <h2>3. Saisir un arbre</h2>
+    <ol>
+      <li>choisir la parcelle forestière ;</li>
+      <li>choisir l’essence ;</li>
+      <li>choisir l’état ou la qualité si nécessaire ;</li>
+      <li>renseigner le diamètre et la hauteur ;</li>
+      <li>valider l’arbre.</li>
+    </ol>
+    <p>Après validation, l’écran revient directement au choix de la parcelle forestière.</p>
+  </div>
+  <div class="card">
+    <h2>4. Parcelles forestières</h2>
+    <p>Vous pouvez ajouter, modifier ou supprimer des parcelles. À l’export, elles sont intégrées au nom du groupe, par exemple <strong>Chêne PF 24a</strong>.</p>
+  </div>
+  <div class="card">
+    <h2>5. Chêne qualité supérieure</h2>
+    <p>Pour le chêne, la hauteur de qualité supérieure est envoyée dans la feuille <strong>Plus-value qualité 1</strong>. Le reste de la grume est envoyé dans les feuilles de saisie classiques.</p>
+  </div>
+  <div class="card">
+    <h2>6. Exporter</h2>
+    <p>En fin de parcelle, ouvrez l’onglet <strong>Synthèse</strong>, puis cliquez sur <strong>Exporter vers le modèle Excel</strong>.</p>
+    <p>Après export, la session est conservée par sécurité. Vous pouvez la supprimer depuis l’onglet Sessions lorsque tout est vérifié.</p>
+  </div>
+</section>
+<section id="printArea" class="print-only"></section>
+</main>
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
